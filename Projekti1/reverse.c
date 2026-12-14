@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
-
+// one line per node
 struct node {
     char *line;
     struct node *next;
@@ -11,12 +11,13 @@ struct node {
 int main(int argc, char *argv[]) {
     FILE *in = stdin;
     FILE *out = stdout;
-
+// too many arguments
     if (argc > 3) {
         fprintf(stderr, "usage: reverse <input> <output>\n");
         exit(1);
     }
-
+// input and output must not be same file
+// checked before opening output, because "w" would truncate it
     if (argc == 3) {
         struct stat s1, s2;
         if (strcmp(argv[1], argv[2]) == 0 ||
@@ -26,7 +27,7 @@ int main(int argc, char *argv[]) {
             exit(1);
         }
     }
-
+//open input file, otherwise read from stdin
     if (argc >= 2) {
         in = fopen(argv[1], "r");
         if (in == NULL) {
@@ -34,7 +35,7 @@ int main(int argc, char *argv[]) {
             exit(1);
         }
     }
-
+//open output file, otherwise write to stdout
     if (argc == 3) {
         out = fopen(argv[2], "w");
         if (out == NULL) {
@@ -42,7 +43,8 @@ int main(int argc, char *argv[]) {
             exit(1);
         }
     }
-
+// read lines and add each one to the front of list
+// so list is already in reverse order
     struct node *head = NULL;
     char *line = NULL;
     size_t len = 0;
@@ -60,7 +62,7 @@ int main(int argc, char *argv[]) {
         line = NULL;
         len = 0;
     }
-
+// print list from start to end
     struct node *cur = head;
     while (cur != NULL) {
         fprintf(out, "%s", cur->line);
